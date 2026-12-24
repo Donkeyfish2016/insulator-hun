@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+.vscode/
+
+*.cache
+dataset/
+runs/detect/runs/formal
+runs/detect/runs/smoke
+*.pt
