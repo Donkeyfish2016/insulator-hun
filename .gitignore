@@ -7,6 +7,5 @@ __pycache__/
 
 *.cache
 dataset/
-runs/detect/runs/formal
-runs/detect/runs/smoke
+runs/
 *.pt

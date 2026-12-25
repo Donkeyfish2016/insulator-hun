@@ -64,10 +64,7 @@ F1 曲线显示，置信度阈值约 `0.449` 时平均 F1 达到最高约 `89.8%
 
 ### 测试集结果
 
-使用 `best.pt` 对 154 张无标签测试图进行推理，输出：
-
-- `predictions.csv`：框级结果，每行一个检测框，[class_id, x_center, y_center, width, height, confidence]；
-- `summary.csv`：图像级结果，每行一张图，[has_defect, num_boxes, max_confidence, classes]。
+使用 `best.pt` 对 154 张无标签测试图进行推理，输出 `result\predictions.json` 框级结果，每条结果对应一个框，包含 `image_id`、`category_id`、`bbox [x_min, y_min, w_px, h_px]`、`score` 四个字段。
 
 统计结果：
 
@@ -87,10 +84,9 @@ Insulator/
 ├── train_smoke.py           # 冒烟测试
 ├── train.py                 # 正式训练
 ├── predict.py               # 测试集推理
-├── make_csv.py              # 生成框级 CSV
-└── make_summary_csv.py      # 生成图像级 CSV
+└── make_json.py             # 生成 COCO JSON
 ```
 
 ### 其他
 
-有种啥都没干的美，Ultralytics YOLO 把一切都搞定了...？！强强！？不过我也完全不懂这些就是了。
+有种啥都没干的美，Ultralytics YOLO 把一切都搞定了...？！强强！？不过我也完全不懂这些就是了。最终要求提交 COCO 风格的预测结果列表 JSON，这个 `indent` 参数真挺方便的喔。
